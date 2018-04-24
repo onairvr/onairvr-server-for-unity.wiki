@@ -2,7 +2,7 @@
   ![Figure 1.](/onairvr/onairvr-server-for-unity/wiki/images/fig1.png)
 
 2. Play your project in the editor.
-3. Launch onAirVR App on your Oculus mobile device.
+3. Launch onAirVR App on your mobile VR device.
 4. Enter the IP address of your desktop and click Play button.
   ![Figure 2.](/onairvr/onairvr-server-for-unity/wiki/images/fig2.png)
 
