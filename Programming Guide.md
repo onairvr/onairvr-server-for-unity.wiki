@@ -9,7 +9,7 @@ When an onAirVR server application is launched and the first scene is loaded, th
 
 
 
-![Figure 3.](/onairvr/onairvr-server-for-unity/wiki/images/fig3.png)
+![Figure 3.](https://github.com/onairvr/onairvr-server-for-unity/wiki/images/fig3.png)
 
 
 
@@ -19,32 +19,64 @@ If you load a new scene containing [AirVRCameraRig](/onairvr/onairvr-server-for-
 
 
 
-![Figure 4.](/onairvr/onairvr-server-for-unity/wiki/images/fig4.png)
+![Figure 4.](https://github.com/onairvr/onairvr-server-for-unity/wiki/images/fig4.png)
 
 
 
-<br><br>
-## <a name="server-configuration">Server Configuration</a>
-You can override network configuration and video encoding parameters by putting an [AirVRServerInitParams](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserverinitparams) on the scene where [AirVRServer](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserver) will be started up. Then the [AirVRServer](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserver) replace the default configuration to one of the [AirVRServerInitParams](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserverinitparams). Please see [“API References”](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserverinitparams) for each field for detail.
+<br>
+
+## <a name="server-settings">Server Settings</a>
+You can set the server settings including network configuration and rendering framerate in Project Settings.
 
 
 
-![Figure 5.](/onairvr/onairvr-server-for-unity/wiki/images/fig5.png)
+![Figure 5.](https://github.com/onairvr/onairvr-server-for-unity/wiki/images/fig5.png)
+
+```
+License File : string
+```
+* The path of an onAirVR server license file which the built executable will use. 
+(In editor, *Assets/onAirVR/Server/Editor/Misc/onairvr.license* is used always. See [“Build”](/onairvr/onairvr-server-for-unity/wiki/Build) for detail.)
+
+```
+Max Client Count : int
+```
+* The maximum number of clients which can be connected simultaneously
+
+```
+Port : int
+```
+* onAirVR server port number
+
+```
+Adaptive Frame Rate : bool
+```
+* Enable [Adaptive Framerate](/onairvr/onairvr-server-for-unity/wiki/Programming-Guide#adaptive-framerate)
+
+```
+Minimum Frame Rate : int
+```
+* The minimum rendering framerate when no client is connected
 
 
+<br>
 
-<br><br>
+## <a name="adaptive-framerate">Adaptive Framerate</a>
+(Though only Oculus Quest is officially supported) each client may have its own appropriate video framerate, so onAirVR server needs to vary its rendering framerate for the current client. If *Adaptive Framerate* in Project Settings is enabled, onAirVR server turns VSync off and dynamically adjusts the application framerate to the video framerate requested by the client.
+
+<br>
+
 ## <a name="multiple-players">Multiple Players</a>
 onAirVR server acts like a video streaming server which streams realtime-rendered video frames to clients. So it’s possible that two or more clients are connecting and playing simultaneously. To make a scene with multiple players, you just need to :
 1. Put two or more [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) instances in the scene, and
-2. Override the maximum client count to two or more using [AirVRServerInitParams](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserverinitparams).
+2. Ensure that the maximum client count in [Project Settings](/onairvr/onairvr-server-for-unity/wiki/Programming-Guide#server-settings) is two or more.
 
 Then when a session is established for a client, [AirVRCameraRigManager](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarigmanager) finds one of available [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig)s in the scene randomly then binds it to the session. 
 Or if you implement [AirVRCameraRigManager.EventHandler](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarigmanager-eventhandler), [AirVRCameraRigManager](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarigmanager) requests you to select one of [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig)s through [AirVRCameraRigManager.EventHandler.AirVRCameraRigWillBeBound()](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarigmanager-eventhandler-airvrcamerarigwillbebound).
 
 
 
-![Figure 6.](/onairvr/onairvr-server-for-unity/wiki/images/fig6.png)
+![Figure 6.](https://github.com/onairvr/onairvr-server-for-unity/wiki/images/fig6.png)
 
 
 
@@ -53,7 +85,8 @@ There is a limitation on the number of encoding sessions depending on your graph
 
 
 
-<br><br>
+<br>
+
 ## <a name="event-handling">Event Handling</a>
 There are two main components where events you might be interested in are occurred - [AirVRServer](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserver) and [AirVRCameraRigManager](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarigmanager). If you would like to do something for the events you need to
 1. Implement [AirVRServer.EventHandler](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserver-eventhandler) interface and set to [AirVRServer.Delegate](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserver-delegate), and/or
@@ -91,74 +124,39 @@ public void AirVRCameraRigHasBeenUnbound(AirVRCameraRig cameraRig) {}
 ```
 
 
+<br>
 
-<br><br>
-## <a name="camera-rig-tracking-models">Camera Rig Tracking Models</a>
-[AirVRStereoCameraRig.TrackingModel](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrstereocamerarig-trackingmodel) defines how the eye cameras of a camera rig move along with the pose of HMD. You can choose one of tracking models for each [AirVRStereoCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrstereocamerarig) :
-1. Head
-  * This tracking model follows the head model of mobile VR of your onAirVR client HMD, which commonly includes eye height (from neck), eye depth and interpupillary distance. You might want to read Oculus developer documentation for the head model of onAirVR App for Oculus Mobile.
-2. InterpupillaryDistanceOnly
-  * Two eye cameras rotate along with the pose of onAirVR client HMD, while keeping the interpupillary distance. You may consider this as Head model without eye height and eye depth.
-3. NoPositionTracking
-  * Eye cameras only rotate along with the pose onAirVR client HMD. You can adjust the position of each eye camera manually.
-
-And there is one more model which is specifically designed for external motion tracking system integration like Valve’s Lighthouse, OptiTrack, etc. By attaching a tracker device onto your onAirVR client HMD you can achieve 6DOF mobile VR experience.
-
-4. ExternalTracker
-  * Eye cameras follow a tracker transform which is tracked by external motion tracking system.
-  * Set the tracker transform which tracks the center position of eyes to [AirVRStereoCameraRig.externalTracker](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrstereocamerarig-externaltracker) and the tracking origin transform to [AirVRStereoCameraRig.externalTrackingOrigin](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrstereocamerarig-externaltrackingorigin). The below figure shows an example of how to integrate a Vive tracker with Valve’s Lighthouse using SteamVR plugin in Unity.
-
-
-
-![Figure 9.](/onairvr/onairvr-server-for-unity/wiki/images/fig9.png)
-
-
-
-<br><br>
 ## <a name="input">Input</a>
-Using [AirVRInput](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrinput) class, you can get the values of input devices of a connected mobile HMD bound to an [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig). As you can see in [“API References”](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrinput), you can use [AirVRInput](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrinput) class in the same manner with UnityEngine.Input except that [AirVRInput](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrinput) methods require an [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) as an argument. Currently onAirVR mobile app supports GearVR Touchpad, Xbox Controller and GearVR Controller and the below figures describe input bindings of each input device. Also note that you can get the pose of a device tracked by sensor - HMD and GearVR Controller - using [AirVRInput.GetTrackedDevicePositionAndOrientation()](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrinput-gettrackeddevicepositionandorientation).
+Using [AirVRInput](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrinput) class, you can get the values of Oculus Touch controllers bound to an [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig). As you can see in [“API References”](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrinput), you can use [AirVRInput](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrinput) class in the same manner with UnityEngine.Input except that [AirVRInput](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrinput) methods require an [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) as an argument. 
 
-* GearVR Touchpad
-
-![Figure 10.](/onairvr/onairvr-server-for-unity/wiki/images/fig10.png)
+Please read "Raw Mapping" in [Oculus Quest documentation - Map Controllers](https://developer.oculus.com/documentation/unity/unity-ovrinput/) to see how each axis or button is mapped to Oculus Touch.
 
 
+<br>
 
-* XBox Controller
-
-![Figure 11.](/onairvr/onairvr-server-for-unity/wiki/images/fig11.png)
-
-
-
-* GearVR Controller
-
-![Figure 12.](/onairvr/onairvr-server-for-unity/wiki/images/fig12.png)
-
-
-
-<br><br>
-## <a name="unity-event-system-integration-for-tracked-devices">Unity Event System Integration For Tracked Devices</a>
-###### (experimental)
-Like camera view point or mouse pointer in desktop UI environment, tracked devices - HMD or tracked controller -  are usually used as pointing devices in mobile VR UI. onAirVR Event System integrates such tracked devices into Unity Event System and you can use it in the same manner with Unity Event System. The below table describes which onAirVR Event System component corresponds to which Unity Event System component. Please see “B. Event System (experimental)” sample scene for an example of how to use onAirVR Event System in detail.
+## <a name="unity-event-system-integration-for-tracked-devices">Unity Event System Integration</a>
+Like camera view point or mouse pointer in desktop UI environment, the hand controllers are used as pointing devices in mobile VR UI. onAirVR Event System integrates them into Unity Event System and you can use it in the same manner with Unity Event System. The below table describes which onAirVR Event System component corresponds to which Unity Event System component. 
 
 | Component | UnityEngine.EventSystems | onAirVR |
 |-------------------|----------------------------------------|--------|
 | Event system | EventSystem | AirVREventSystem |
 | Input module | StandaloneInputModule, TouchInputModule, etc. | AirVRInputModule |
 | Raycaster on Canvas | GraphicRaycaster | AirVRGraphicRaycaster<br>*(working on Canvas in world space only)* |
-| Raycaster in physics | PhysicsRaycaster | AirVRPhysicsRaycaster |
-| Pointer | UnityEngine.Camera, mouse pointer, etc. | AirVRGazePointer *(HMD)*<br> AirVRTrackedControllerPointer *(tracked controller)*<br> AirVRAutoSelectPointer *(tracks tracked controller if available; else does HMD)* |
+| Raycaster in physics | PhysicsRaycaster | [AirVRStereoCameraRig.Raycast Physics](https://github.com/onairvr/onairvr-server-for-unity/wiki/API-References#airvrstereocamerarig-raycast-physics)<br>*(left/right hand anchor raycasts physics)* |
+| Pointer | UnityEngine.Camera, mouse pointer, etc. | [AirVRStereoCameraRig.Event System Responsive](https://github.com/onairvr/onairvr-server-for-unity/wiki/API-References#airvrstereocamerarig-event-system-responsive)<br>*(left/right hand controller interacts to the event system)*|
+
+Please see “B. Event System” sample scene for an example of how to use onAirVR Event System in detail.
+
+![Figure 13.](https://github.com/onairvr/onairvr-server-for-unity/wiki/images/fig13.png)
 
 
 
+<br>
 
-![Figure 13.](/onairvr/onairvr-server-for-unity/wiki/images/fig13.png)
-
-
-
-<br><br>
 ## <a name="audio">Audio</a>
-[AirVRServerAudioOutputRouter](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserveraudiooutputrouter) routes “stereo” audio rendered by Unity audio engine to connected clients. It must be attached to an GameObject on which a Unity’s AudioListener is attached. (Please see [AirVRServerAudioOutputRouter](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserveraudiooutputrouter) component in **CenterEyeAnchor** of **AirVRCameraRig** prefab.)
+[AirVRServerAudioOutputRouter](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserveraudiooutputrouter) routes “stereo” audio rendered by Unity audio engine to connected clients. It must be attached to an *GameObject* on which a *UnityEngine.AudioListener* is attached.
+
+Note that [AirVRStereoCameraRig.Send Audio](https://github.com/onairvr/onairvr-server-for-unity/wiki/API-References#airvrstereocamerarig-send-audio) automatically creates [AirVRServerAudioOutputRouter](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserveraudiooutputrouter) at **CenterEyeAnchor**. However, in advanced use cases, you may want to disable [AirVRStereoCameraRig.Send Audio](https://github.com/onairvr/onairvr-server-for-unity/wiki/API-References#airvrstereocamerarig-send-audio) and manually add the router component to any other transform.
 
 There are several options for input and output.
 * Input
@@ -168,8 +166,6 @@ There are several options for input and output.
   * *All* : broadcast audio to all of connected clients
   * *One* : routes audio to a specific client
 
-In **AirVRCameraRig** prefab, [AirVRServerAudioOutputRouter](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserveraudiooutputrouter) routes AudioListener input to *All* output by default. Please see “C. Advanced” sample scene for an example which uses *AudioPlugin* as input.
-
 For advanced audio application, you might want to see the code of [AirVRServerAudioOutputRouter](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserveraudiooutputrouter), in which it takes raw audio data from Unity audio engine then send them to clients using [AirVRServer.SendAudioFrame()](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserver-sendaudioframe). You can use this method if you want to send your own raw audio directly, for example in the case you are using a 3rd-party or your own audio engine.
 
 #### Note
@@ -177,5 +173,9 @@ For advanced audio application, you might want to see the code of [AirVRServerAu
 
 
 
-![Figure 13.5.](/onairvr/onairvr-server-for-unity/wiki/images/fig13h.png)
+![Figure 13.5.](https://github.com/onairvr/onairvr-server-for-unity/wiki/images/fig13h.png)
 
+<br>
+
+## <a name="camera-rig-tracking-models">Camera Rig Tracking Models</a>
+This feature is going to be deprecated. Please use the default model *Head* only.

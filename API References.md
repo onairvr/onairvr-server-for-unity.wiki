@@ -3,7 +3,7 @@ Fundamental component responsible for onAirVR server startup/shutdown, video enc
 
 
 
-##### Static Variables
+##### Static Properties
 <a name="airvrserver-delegate"></a>
 ```c#
 AirVRServer.EventHandler Delegate
@@ -28,54 +28,6 @@ void SendAudioFrameToAllCameraRigs(float[] data, int sampleCount, int channels, 
   * *timestamp* : the timestamp of audio data (in seconds).
 
 ----
-
-
-
-### <a name="airvrserverinitparams">AirVRServerInitParams</a>
-Overrides onAirVR server configuration if this component exists in the scene where [AirVRServer](#airvrserver) is started up. Please read [“Programming Guide - Server Configuration”](/onairvr/onairvr-server-for-unity/wiki/Programming-Guide#server-configuration) section to see how to use in detail.
-
-
-
-##### Variables
-<a name="airvrserverinitparams-licensefilepath"></a>
-```c#
-string licenseFilePath
-```
-* The path of an onAirVR server license file which the built executable will use. 
-(In editor, *Assets/onAirVR/Server/Editor/Misc/noncommercial.license* is used always. See [“Build”](onairvr/onairvr-server-for-unity/wiki/Build) for detail.)
-
-<a name="airvrserverinitparams-maxclientcount"></a>
-```c#
-int maxClientCount
-```
-* The maximum number of clients which can be connected simultaneously
-
-<a name="airvrserverinitparams-port"></a>
-```c#
-int port
-```
-* onAirVR server port number
-
-<a name="airvrserverinitparams-videobitrate"></a>
-```c#
-int videoBitrate
-```
-* Bitrate in which to encode video for each client (bps)
-
-<a name="airvrserverinitparams-maxframerate"></a>
-```c#
-float maxFrameRate
-```
-* Maximum frame rate in which to encode video for each client (fps)
-
-<a name="airvrserverinitparams-defaultframerate"></a>
-```c#
-float defaultFrameRate
-```
-* Default frame rate in which to encode video for each client (fps)
-
----
-
 
 
 ### <a name="airvrserver-eventhandler">AirVRServer.EventHandler</a>
@@ -122,7 +74,7 @@ Is responsible for binding [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wi
 
 
 
-##### Static Variables
+##### Static Properties
 <a name="airvrcamerarigmanager-delegate"></a>
 ```c#
 AirVRCameraRigManager.EventHandler Delegate
@@ -160,7 +112,7 @@ void AirVRCameraRigWillBeBound(int clientHandle, AirVRClientConfig config, List<
   * *availables* : [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) instances in your scene which are not bound to any session yet
   * *selected* : the [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) instance you’ve selected to bind. Assign null if you want to reject this binding.
 
-<a name="airvrcamerarigmanager-eventhandler-airvrcamerarigactivated"</a>
+<a name="airvrcamerarigmanager-eventhandler-airvrcamerarigactivated"></a>
 ```c#
 void AirVRCameraRigActivated(AirVRCameraRig cameraRig)
 ```
@@ -168,7 +120,7 @@ void AirVRCameraRigActivated(AirVRCameraRig cameraRig)
 * Parameters
   * *cameraRig* : [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) instance bound to the client of the user
 
-<a name="airvrcamerarigmanager-eventhandler-airvrcamerarigdeactivated"</a>
+<a name="airvrcamerarigmanager-eventhandler-airvrcamerarigdeactivated"></a>
 ```c#
 void AirVRCameraRigDeactivated(AirVRCameraRig cameraRig)
 ```
@@ -176,7 +128,7 @@ void AirVRCameraRigDeactivated(AirVRCameraRig cameraRig)
 * Parameters
   * *cameraRig* : [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) instance bound to the client of the user
 
-<a name="airvrcamerarigmanager-eventhandler-airvrcamerarighasbeenunbound"</a>
+<a name="airvrcamerarigmanager-eventhandler-airvrcamerarighasbeenunbound"></a>
 ```c#
 void AirVRCameraRigHasBeenUnbound(AirVRCameraRig cameraRig)
 ```
@@ -193,7 +145,7 @@ Configuration values requested from a connected client, such as the arrangement 
 
 
 
-##### Variables
+##### Properties
 <a name="airvrclientconfig-type"></a>
 ```c#
 AirVRClientType type
@@ -224,12 +176,6 @@ float fov
 ```
 * Vertical field of view of cameras, in degree
 
-<a name="airvrclientconfig-eyecenterposition"></a>
-```c#
-Vector3 eyeCenterPosition
-```
-* Offset from the root to CenterEyeAnchor in [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig)
-
 <a name="airvrclientconfig-ipd"></a>
 ```c#
 float ipd
@@ -252,7 +198,7 @@ Abstract base class for manipulating cameras which render video frames to send t
 
 
 
-##### Variables
+##### Properties
 <a name="airvrcamerarig-type"></a>
 ```c#
 AirVRClientType type
@@ -266,6 +212,11 @@ bool isBoundToClient
 * True if this is bound to a client through a session currently (read only).
 
 
+<a name="airvrcamerarig-isactive"></a>
+```C#
+bool isActive
+```
+* True if the bound client is activated (read only).
 
 
 ##### Public Functions
@@ -274,12 +225,6 @@ bool isBoundToClient
 AirVRClientConfig GetConfig()
 ```
 * Returns the configuration values requested from the client this camera rig is bound to.
-
-<a name="airvrcamerarig-adjustbitrate"></a>
-```c#
-void AdjustBitrate(uint bitrateInKbps)
-```
-* Adjusts encoding bit rate of video frames to send to the client, in “kbps”. (1 kbps = 1000 bps)
 
 <a name="airvrcamerarig-recenterpose"></a>
 ```c#
@@ -301,9 +246,72 @@ void Disconnect()
 ###### inherits from [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig)
 A set of cameras which render stereoscopic video frames to send to a client of “Stereoscopic” type.
 
+##### Fields On Inspector
+```
+Tracking Model : enum
+```
+* Use *Head* only. (It is going to be deprecated.)
+
+<a name="airvrstereocamerarig-event-system-responsive"></a>
+```
+Event System Responsive : enum
+```
+* Selects which hand controller responds to *AirVREventSytem*.
+    * None
+    * Left : left controller only
+    * Right : right controller only
+    * Both : both controllers
+
+<a name="airvrstereocamerarig-render-controllers-on-client"></a>
+````
+Render Controllers On Client : bool
+````
+* The client overlays the visual representation of the controllers. (See [Controller Overlay](https://github.com/onairvr/onairvr-client-for-oculus-mobile/wiki/Programming-Guide#controller-overlay) of [onAirVR Client for Oculus Mobile](https://github.com/onairvr/onairvr-client-for-oculus-mobile))
+
+<a name="airvrstereocamerarig-raycast-graphic"></a>
+```
+Raycast Graphic : bool
+```
+* The event system responsive controllers raycast graphic via AirVRGraphicRaycaster.
+
+<a name="airvrstereocamerarig-raycast-physics"></a>
+```
+Raycast Physics : bool
+```
+* The event system responsive controllers raycast physics.
+
+<a name="airvrstereocamerarig-physics-raycast-event-mask"></a>
+```
+Physics Raycast Event Mask : LayerMask
+```
+* Specifies the event mask to raycast physics
+
+<a name="airvrstereocamerarig-send-audio"></a>
+```
+Send Audio : bool
+```
+* If true, adds a [AirVRServerAudioOutputRouter](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserveraudiooutputrouter) to **CenterEyeAnchor** then send audio using it.
+
+<a name="airvrstereocamerarig-audio-input"></a>
+```
+Audio Input : enum
+```
+* See [AirVRServerAudioOutputRouter.Input](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserveraudiooutputrouter-input)
+
+<a name="airvrstereocamerarig-target-audio-mixer"></a>
+```
+Target Audio Mixer : UnityEngine.Audio.AudioMixer
+```
+* See [AirVRServerAudioOutputRouter.targetAudioMixer](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserveraudiooutputrouter-targetaudiomixer)
+
+<a name="airvrstereocamerarig-exposed-renderer-id-parameter-name"></a>
+```
+Exposed Renderer ID Parameter Name : string
+```
+* See [AirVRServerAudioOutputRouter.exposedRendererIDParameterName](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrserveraudiooutputrouter-exposedrendereridparametername)
 
 
-##### Variables
+##### Properties
 <a name="airvrstereocamerarig-lefteyecamera"></a>
 ```c#
 Camera leftEyeCamera
@@ -334,31 +342,24 @@ Transform rightEyeAnchor
 ```
 * Transform of rightEyeCamera
 
-<a name="airvrstereocamerarig-trackingmodel"></a>
+<a name="airvrstereocamerarig-lefthandanchor"></a>
 ```c#
-TrackingModel trackingModel
+Transform leftHandAnchor
 ```
-* Defines how eye cameras are tracked along with HMD pose. See [“Programming Guide - Camera Rig Tracking Models”](/onairvr/onairvr-server-for-unity/wiki/Programming-Guide#camera-rig-tracking-models) section for detail.
+* Transform of leftHandAnchor
 
-<a name="airvrstereocamerarig-externaltrackingorigin"></a>
+<a name="airvrstereocamerarig-righthandanchor"></a>
 ```c#
-Transform externalTrackingOrigin
+Transform rightHandAnchor
 ```
-* The origin of external motion tracking system. If it is null, the world origin is used. **Valid only if *trackingModel* is ExternalTracker.**
-
-<a name="airvrstereocamerarig-externaltracker"></a>
-```c#
-Transform externalTracker
-```
-* A tracker transform in external motion tracking system. **Used only if *trackingModel* is ExternalTracker.**
+* Transform of rightHandAnchor
 
 ---
 
 
 
 ### <a name="airvrinput">AirVRInput</a>
-Provides methods to get values of input devices - including GearVR Touchpad, Xbox Controller and GearVR Controller - of the client an [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) are bound to. Please see [“Programming Guide - Input”](/onairvr/onairvr-server-for-unity/wiki/Programming-Guide#input) section to check what each button or axis is bound to a control in an input device.
-
+Provides methods to get Oculus Touch values of the client an [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) are bound to. Please read "Raw Mapping" in [Oculus Quest documentation - Map Controllers](https://developer.oculus.com/documentation/unity/unity-ovrinput/) to see how each axis or button is mapped to Oculus Touch.
 
 
 ##### Static Functions
@@ -371,57 +372,51 @@ bool IsDeviceAvailable(AirVRCameraRig cameraRig, AirVRInput.Device device)
   * *cameraRig* : [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) instance bound to a client
   * *device* : the type of the input device
 * **AirVRInput.Device**
-  * *HeadTracker* (just tracks the head pose)
-  * *Touchpad*
-  * *Gamepad*
-  * *TrackedController*
-
-<a name="airvrinput-gettrackeddevicepositionandorientation"></a>
-```c#
-void GetTrackedDevicePositionAndOrientation(AirVRCameraRig cameraRig, AirVRInput.Device device, out Vector3 worldPosition, out Quaternion worldOrientation)
-```
-* Gets the “world” position and orientation of a tracked device.
-* Parameters
-  * *cameraRig* : [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) instance bound to a client
-  * *device* : the type of the input device. *HeadTracker and TrackerController are available only.*
-  * *worldPosition / worldOrientation* : out parameters for world position and orientation of the input device
+  * *HeadTracker* : tracks the head pose
+  * *LeftHandTracker* : tracks the left controller
+  * *RightHandTracker* : tracks the right controller
+  * *Controller* : represents all input values of both controllers
 
 <a name="airvrinput-get"></a>
 ```c#
-Vector2 Get(AirVRCameraRig cameraRig, AirVRInput.Touchpad.Axis2D axis);
-bool Get(AirVRCameraRig cameraRig, AirVRInput.Touchpad.Button button);
-Vector2 Get(AirVRCameraRig cameraRig, AirVRInput.Gamepad.Axis2D axis);
-float Get(AirVRCameraRig cameraRig, AirVRInput.Gamepad.Axis axis);
-bool Get(AirVRCameraRig cameraRig, AirVRInput.Gamepad.Button button);
-Vector2 Get(AirVRCameraRig cameraRig, AirVRInput.TrackedController.Axis2D axis);
-bool Get(AirVRCameraRig cameraRig, AirVRInput.TrackedController.Button button)
+Vector2 Get(AirVRCameraRig cameraRig, AirVRInput.Axis2D axis);
+float Get(AirVRCameraRig cameraRig, AirVRInput.Axis axis);
+bool Get(AirVRCameraRig cameraRig, AirVRInput.Button button)
 ```
-* Returns the value of an axis or a button of an input device of the client which *cameraRig* is bound to.
+* Returns the value of an axis or a button of the controllers of the client which *cameraRig* is bound to.
 * Parameters
   * *cameraRig* : [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) instance bound to a client
-  * *axis/button* : one of axes/buttons of an input device
+  * *axis/button* : one of axes/buttons of the controllers
 
 <a name="airvrinput-getdown"></a>
 ```c#
-bool GetDown(AirVRCameraRig cameraRig, AirVRInput.Touchpad.Button button);
-bool GetDown(AirVRCameraRig cameraRig, AirVRInput.Gamepad.Button button);
-bool GetDown(AirVRCameraRig cameraRig, AirVRInput.TrackedController.Button button)
+bool GetDown(AirVRCameraRig cameraRig, AirVRInput.Button button)
 ```
-* Returns true if a button of an input device of the client which *cameraRig* is bound to is pressed during the frame.
+* Returns true if a button of the controllers of the client which *cameraRig* is bound to is pressed during the frame.
 * Parameters
   * *cameraRig* : [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) instance bound to a client
-  * *button* : one of buttons of an input device
+  * *button* : one of buttons of the controllers
 
 <a name="airvrinput-getup"></a>
 ```c#
-bool GetUp(AirVRCameraRig cameraRig, AirVRInput.Touchpad.Button button);
-bool GetUp(AirVRCameraRig cameraRig, AirVRInput.Gamepad.Button button);
-bool GetUp(AirVRCameraRig cameraRig, AirVRInput.TrackedController.Button button)
+bool GetUp(AirVRCameraRig cameraRig, AirVRInput.Button button)
 ```
-* Returns true if a button of an input device of the client which *cameraRig* is bound to is released during frame.
+* Returns true if a button of the controllers of the client which *cameraRig* is bound to is released during frame.
 * Parameters
   * *cameraRig* : [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) instance bound to a client
-  * *button* : one of buttons of an input device
+  * *button* : one of buttons of the controllers
+
+<a name="airvrinput-setvibration"></a>
+```c#
+void SetVibration(AirVRCameraRig cameraRig, Device device, float frequency, float amplitude);
+void SetVibration(AirVRCameraRig cameraRig, Device device, AnimationCurve frequency, AnimationCurve amplitude)
+```
+* Requests a vibration to the device
+* Parameters
+  * *cameraRig* : [AirVRCameraRig](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrcamerarig) instance bound to a client
+  * *device* : the type of the input device. (*LeftHandTracker* or *RightHandTracker* is available.)
+  * *frequency* : the vibration frequency
+  * *amplitude* : the vibration amplitude
 
 ---
 

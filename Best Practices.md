@@ -7,4 +7,4 @@ This is how to assign a User ID in onAirVR App :
 2. Enter a number as a User ID which you want to assign, then click Play button.
 3. You can get the User ID from [AirVRClientConfig.userID](/onairvr/onairvr-server-for-unity/wiki/API-References#airvrclientconfig-userid) property.
 
-![Figure 16.](/onairvr/onairvr-server-for-unity/wiki/images/fig16.png)
+![Figure 16.](https://github.com/onairvr/onairvr-server-for-unity/wiki/images/fig16.png)
